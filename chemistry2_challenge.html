@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي عباقرة الكيمياء 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080d20;--panel:#111a35;--panel2:#182448;--cyan:#55e6e0;--pink:#ff6cae;--yellow:#ffd166;--white:#f5f7ff;--muted:#aab5d3;--green:#58e39b;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:radial-gradient(circle at 15% 15%,#23356d 0,transparent 28%),radial-gradient(circle at 85% 85%,#421d59 0,transparent 30%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:32px 32px}
+.wrap{width:min(920px,94%);margin:0 auto;padding:24px 0 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}.pill{border:1px solid #ffffff25;background:#ffffff0c;border-radius:99px;padding:8px 14px;color:var(--muted);font-size:13px}
+.hero,.game,.result{background:linear-gradient(145deg,#151f40ee,#0f1730f2);border:1px solid #ffffff20;border-radius:28px;box-shadow:0 24px 70px #0007;overflow:hidden}
+.hero{padding:clamp(24px,6vw,58px);text-align:center;position:relative}.orb{position:absolute;width:190px;height:190px;border-radius:50%;filter:blur(2px);opacity:.13;background:var(--cyan);top:-100px;right:-50px}.orb.two{background:var(--pink);top:auto;right:auto;bottom:-130px;left:-30px}
+.emoji{font-size:58px;filter:drop-shadow(0 0 18px #55e6e077)}h1{font-size:clamp(30px,6vw,54px);line-height:1.2;margin:12px 0}h1 b{color:var(--cyan)}.sub{color:var(--muted);font-size:17px;max-width:600px;margin:12px auto 26px;line-height:1.9}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 28px}.stat{background:#ffffff0b;border:1px solid #ffffff16;padding:12px 18px;border-radius:16px;min-width:112px}.stat strong{display:block;font-size:21px;color:var(--yellow)}.stat small{color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;transition:.2s}button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.primary{background:linear-gradient(100deg,var(--cyan),#8dffc9);color:#081629;font-weight:800;padding:15px 34px;border-radius:15px;font-size:17px;box-shadow:0 9px 30px #55e6e044}.primary:hover{transform:translateY(-3px);box-shadow:0 14px 35px #55e6e066}.secondary{background:#ffffff10;color:var(--white);border:1px solid #ffffff25;padding:11px 18px;border-radius:12px}
+.game{padding:clamp(18px,4vw,34px);display:none}.hud{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}.progress{height:9px;background:#ffffff14;border-radius:99px;overflow:hidden;margin:18px 0 24px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:99px;transition:width .35s}.hudbox{background:#ffffff0b;border:1px solid #ffffff18;border-radius:13px;padding:9px 13px;text-align:center;min-width:84px}.hudbox small{display:block;color:var(--muted);font-size:11px}.hudbox strong{font-size:18px}.timer strong{color:var(--yellow)}.round{color:var(--cyan);font-weight:700;font-size:14px}.question{font-size:clamp(21px,4vw,29px);line-height:1.65;margin:12px 0 22px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{background:linear-gradient(120deg,#1b294f,#17213f);border:1px solid #ffffff20;border-radius:16px;padding:17px;text-align:right;color:var(--white);font-size:16px;min-height:65px;display:flex;align-items:center;gap:12px}.option:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px);background:#22345d}.letter{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:#ffffff12;color:var(--cyan);font-weight:800}.option.correct{border-color:var(--green);background:#174b3c}.option.wrong{border-color:var(--red);background:#51283b}.option:disabled{cursor:default}.feedback{margin-top:16px;padding:14px 17px;border-radius:14px;line-height:1.7;display:none}.feedback.good{display:block;background:#1a573f;color:#c8ffe2;border:1px solid #58e39b66}.feedback.bad{display:block;background:#51283b;color:#ffd9df;border:1px solid #ff718566}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.streak{color:var(--yellow);font-weight:700}.next{display:none}
+.result{display:none;text-align:center;padding:clamp(24px,6vw,55px)}.result .big{font-size:76px}.score{font-size:clamp(42px,9vw,72px);font-weight:800;color:var(--cyan);margin:5px}.result p{color:var(--muted);line-height:1.8}.review{margin:24px auto;max-width:550px;text-align:right;background:#ffffff0a;border-radius:16px;padding:16px}.review div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff12}.review div:last-child{border:0}
+.footer{text-align:center;color:#7f8bad;font-size:12px;margin-top:18px}
+@media(max-width:620px){.options{grid-template-columns:1fr}.hud{grid-template-columns:1fr 1fr}.hud .round{grid-column:1/-1}.bottom{align-items:stretch;flex-direction:column}.bottom button{width:100%}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">⚗️ مختبر <span>التحدّي</span></div><div class="pill">كيمياء 2 · مسابقة تفاعلية</div></div>
+ <section class="hero" id="home"><div class="orb"></div><div class="orb two"></div>
+  <div class="emoji">🧪⚡</div><h1>تحدّي <b>عباقرة الكيمياء</b></h1>
+  <p class="sub">هل أنتِ مستعدة تثبتين إنك ملكة الكيمياء؟ جاوبي بسرعة، اجمعي النقاط، وخلّي سلسلة الإجابات الصحيحة تكبر!</p>
+  <div class="stats"><div class="stat"><strong>20</strong><small>سؤال متنوع</small></div><div class="stat"><strong>15 ثانية</strong><small>لكل سؤال</small></div><div class="stat"><strong>⭐ 1000</strong><small>نقطة ممكنة</small></div></div>
+  <button class="primary" onclick="startGame()">ابدئي التحدّي 🚀</button>
+ </section>
+ <section class="game" id="game">
+  <div class="hud"><div><div class="round" id="round">الجولة 1 من 4</div><div class="progress"><div class="bar" id="bar"></div></div></div><div class="hudbox"><small>النقاط</small><strong id="score">0</strong></div><div class="hudbox timer"><small>الوقت</small><strong id="time">15</strong></div></div>
+  <div class="pill" id="topic">الطاقة والتغيرات الكيميائية</div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="bottom"><div class="streak" id="streak">🔥 سلسلة الإجابات: 0</div><button class="primary next" id="next" onclick="nextQuestion()">السؤال التالي ←</button></div>
+ </section>
+ <section class="result" id="result"><div class="big" id="medal">🏆</div><h1>انتهى التحدّي!</h1><div class="score" id="finalScore">0</div><div>نقطة من 1000</div><h2 id="rank">عالمة كيمياء واعدة!</h2><p id="message"></p><div class="review" id="review"></div><button class="primary" onclick="startGame()">العبِي مرة ثانية 🔁</button></section>
+ <div class="footer">صُممت للمراجعة والتحدّي · بالتوفيق يا بطلة 💗</div>
+</div>
+<script>
+const questions=[
+{t:"الطاقة والتغيرات الكيميائية",q:"أي عبارة تصف التفاعل الطارد للحرارة؟",o:["يمتص حرارة من المحيط","يطلق حرارة إلى المحيط","لا يحدث فيه انتقال للطاقة","تزداد طاقة النواتج دائمًا"],a:1,e:"التفاعل الطارد للحرارة ينقل الطاقة الحرارية من النظام إلى المحيط."},
+{t:"الطاقة والتغيرات الكيميائية",q:"ما وحدة قياس الطاقة في النظام الدولي؟",o:["الجول","الأمبير","الكلفن","المول"],a:0,e:"الجول هو وحدة قياس الطاقة والشغل في النظام الدولي."},
+{t:"الطاقة والتغيرات الكيميائية",q:"إذا كانت قيمة ΔH سالبة، فإن التفاعل يكون…",o:["ماصًا للحرارة","طاردًا للحرارة","متزنًا دائمًا","بلا تغير في الطاقة"],a:1,e:"الإشارة السالبة للتغير في المحتوى الحراري تعني أن النظام أطلق حرارة."},
+{t:"سرعة التفاعلات الكيميائية",q:"أي العوامل التالية يزيد سرعة التفاعل غالبًا؟",o:["خفض درجة الحرارة","زيادة درجة الحرارة","تقليل تركيز المتفاعلات","تقليل مساحة السطح"],a:1,e:"رفع درجة الحرارة يزيد طاقة حركة الجسيمات والتصادمات الفعالة."},
+{t:"سرعة التفاعلات الكيميائية",q:"ما دور العامل الحفاز في التفاعل؟",o:["يرفع طاقة التنشيط","يُستهلك بالكامل","يقلل طاقة التنشيط","يغيّر نواتج التفاعل دائمًا"],a:2,e:"العامل الحفاز يوفر مسارًا بديلًا بطاقة تنشيط أقل ولا يُستهلك في المحصلة."},
+{t:"سرعة التفاعلات الكيميائية",q:"زيادة مساحة سطح مادة صلبة متفاعلة تؤدي غالبًا إلى…",o:["زيادة سرعة التفاعل","انعدام التصادمات","تقليل عدد الجسيمات","إيقاف التفاعل"],a:0,e:"المساحة الأكبر تعرض عددًا أكبر من الجسيمات للتصادم مع المواد الأخرى."},
+{t:"الاتزان الكيميائي",q:"عند الاتزان الكيميائي الديناميكي…",o:["يتوقف التفاعلان","تتساوى سرعتا التفاعل الأمامي والعكسي","تتساوى كميات المتفاعلات والنواتج دائمًا","تختفي المواد المتفاعلة"],a:1,e:"الاتزان ديناميكي؛ يستمر التفاعلان بالسرعة نفسها."},
+{t:"الاتزان الكيميائي",q:"وفق مبدأ لوشاتيليه، عند زيادة الضغط على نظام غازي متزن ينتقل الاتزان نحو…",o:["الطرف ذي مولات الغاز الأقل","الطرف ذي مولات الغاز الأكثر","الطرف ذي المواد الصلبة أكثر","لا يتأثر أي نظام"],a:0,e:"إذا اختلف عدد مولات الغاز، فالضغط الأعلى يفضل الطرف الأقل في مولات الغاز."},
+{t:"الاتزان الكيميائي",q:"ما أثر إضافة مادة متفاعلة إلى نظام متزن؟",o:["ينزاح غالبًا نحو النواتج","ينزاح دائمًا نحو المتفاعلات","يتوقف التفاعل","تختفي قيمة ثابت الاتزان"],a:0,e:"إضافة متفاعل تدفع النظام لاستهلاكه، فيتجه الاتزان نحو النواتج."},
+{t:"الاتزان الكيميائي",q:"ماذا تسمى المادة التي تمنح بروتونًا وفق تعريف برونستد-لوري؟",o:["قاعدة","حمض","ملح","عامل حفاز"],a:1,e:"حمض برونستد-لوري هو مانح البروتون."},
+{t:"الهيدروكربونات",q:"ما الصيغة العامة للألكانات غير الحلقية؟",o:["CnH2n","CnH2n-2","CnH2n+2","CnHn"],a:2,e:"الألكانات هيدروكربونات مشبعة وصيغتها العامة CnH2n+2."},
+{t:"الهيدروكربونات",q:"أي نوع من الروابط يميز الألكينات؟",o:["رابطة أحادية فقط","رابطة مزدوجة","رابطة ثلاثية","رابطة أيونية"],a:1,e:"تحتوي الألكينات على رابطة كربون-كربون مزدوجة واحدة على الأقل."},
+{t:"الهيدروكربونات",q:"أي المركبات التالية يُعد هيدروكربونًا أروماتيًا؟",o:["الإيثان","الإيثين","البنزين","الإيثاين"],a:2,e:"البنزين أشهر المركبات الأروماتية ويتكون من حلقة سداسية."},
+{t:"الهيدروكربونات",q:"ما اسم الهيدروكربون الذي يحتوي رابطة ثلاثية؟",o:["ألكان","ألكين","ألكاين","كحول"],a:2,e:"الألكاينات تتميز بوجود رابطة تساهمية ثلاثية بين ذرتي كربون."},
+{t:"مشتقات الهيدروكربونات",q:"ما المجموعة الوظيفية المميزة للكحولات؟",o:["الهيدروكسيل OH","الكربوكسيل COOH","الأمين NH₂","الكربونيل C=O"],a:0,e:"تحتوي الكحولات على مجموعة هيدروكسيل مرتبطة بذرة كربون."},
+{t:"مشتقات الهيدروكربونات",q:"أي مجموعة وظيفية تميز الأحماض الكربوكسيلية؟",o:["الهيدروكسيل","الكربوكسيل","الهاليد","الأمين"],a:1,e:"مجموعة الكربوكسيل COOH هي المجموعة الوظيفية للأحماض الكربوكسيلية."},
+{t:"مشتقات الهيدروكربونات",q:"ما اسم المركبات التي تحتوي ذرة هالوجين مرتبطة بسلسلة كربونية؟",o:["هاليدات الألكيل","الكحولات","الإيثرات","الألدهيدات"],a:0,e:"هاليدات الألكيل تنتج من استبدال ذرة هيدروجين في ألكان بذرة هالوجين."},
+{t:"المركبات العضوية الحيوية",q:"ما الوحدات البنائية الأساسية للبروتينات؟",o:["الأحماض الأمينية","الأحماض الدهنية فقط","النيوكليوتيدات","السكريات الأحادية"],a:0,e:"تتكون البروتينات من سلاسل من الأحماض الأمينية."},
+{t:"المركبات العضوية الحيوية",q:"أي مما يلي يُعد من الكربوهيدرات؟",o:["الجلوكوز","الكوليسترول","الحمض الأميني","كلوريد الصوديوم"],a:0,e:"الجلوكوز سكر أحادي، وهو من الكربوهيدرات."},
+{t:"المركبات العضوية الحيوية",q:"ما الوظيفة الأساسية للأحماض النووية DNA وRNA؟",o:["تخزين ونقل المعلومات الوراثية","تكوين جدران العظام","هضم الدهون مباشرة","تخزين الأكسجين في الدم"],a:0,e:"الأحماض النووية تحمل المعلومات الوراثية وتشارك في توجيه تصنيع البروتين."}
+];
+let order=[],idx=0,score=0,streak=0,best=0,correct=0,timer=null,remaining=15,locked=false,answers=[];
+const $=id=>document.getElementById(id);
+function startGame(){clearInterval(timer);order=[...questions.keys()].sort(()=>Math.random()-.5);idx=0;score=0;streak=0;correct=0;answers=[];$('home').style.display='none';$('result').style.display='none';$('game').style.display='block';render()}
+function render(){locked=false;remaining=15;const q=questions[order[idx]];$('round').textContent=`السؤال ${idx+1} من ${questions.length}`;$('topic').textContent=q.t;$('question').textContent=q.q;$('score').textContent=score;$('time').textContent=remaining;$('bar').style.width=(idx/questions.length*100)+'%';$('streak').textContent='🔥 سلسلة الإجابات: '+streak;$('feedback').className='feedback';$('feedback').textContent='';$('next').style.display='none';$('options').innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.innerHTML=`<span class="letter">${['أ','ب','ج','د'][i]}</span><span>${v}</span>`;b.onclick=()=>choose(i);$('options').appendChild(b)});clearInterval(timer);timer=setInterval(()=>{remaining--;$('time').textContent=remaining;if(remaining<=0){clearInterval(timer);choose(-1)}},1000)}
+function choose(n){if(locked)return;locked=true;clearInterval(timer);let q=questions[order[idx]],ok=n===q.a;if(ok){let earned=50+remaining*2;score+=earned;correct++;streak++;best=Math.max(best,streak);$('feedback').className='feedback good';$('feedback').textContent=`🎉 إجابة صحيحة! +${earned} نقطة. ${q.e}`}else{streak=0;$('feedback').className='feedback bad';$('feedback').textContent=(n===-1?'⏰ انتهى الوقت! ':'💡 مو هذي الإجابة. ')+`الإجابة الصحيحة: ${['أ','ب','ج','د'][q.a]} — ${q.o[q.a]}. ${q.e}`}answers.push({q:q.q,ok});[...$('options').children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');else if(i===n)b.classList.add('wrong')});$('score').textContent=score;$('streak').textContent='🔥 سلسلة الإجابات: '+streak;$('next').style.display='inline-block';$('next').textContent=idx===questions.length-1?'عرض النتيجة 🏆':'السؤال التالي ←'}
+function nextQuestion(){idx++;if(idx>=questions.length){finish();return}render()}
+function finish(){clearInterval(timer);$('game').style.display='none';$('result').style.display='block';$('bar').style.width='100%';$('finalScore').textContent=score;$('medal').textContent=score>=850?'👑':score>=650?'🏆':score>=400?'🥈':'🧪';let rank=score>=850?'أسطورة الكيمياء!':score>=650?'عالمة كيمياء متميزة!':score>=400?'باحثة مجتهدة!':'بداية جميلة يا بطلة!';$('rank').textContent=rank;$('message').textContent=`أجبتِ عن ${correct} سؤالًا بشكل صحيح من أصل ${questions.length}. أعلى سلسلة إجابات صحيحة: ${best}. ${score>=650?'أداء رائع، استمري!':'راجعي الأسئلة وحاولي مرة ثانية، تقدرين تحسنين نتيجتك!'}`;$('review').innerHTML=`<div><span>الإجابات الصحيحة</span><b>${correct} / 20</b></div><div><span>الإجابات غير الصحيحة</span><b>${20-correct}</b></div><div><span>أعلى سلسلة صحيحة</span><b>${best} 🔥</b></div>`}
+</script>
+</body></html>
